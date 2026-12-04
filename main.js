@@ -621,7 +621,9 @@ function fingerprintsChart() {
     );
   }
 
-  const codes = ['GRSM', 'YELL', 'GRCA', 'ACAD'];
+  const codes = [1, 2, 3, 4].map(i =>
+  document.getElementById(`fingerprint-${i}`).value
+);
   const w = 1040;
   const h = 350;
 
@@ -818,6 +820,20 @@ function initControls() {
       heatmapChart();
     });
 
+    const defaults = ['GRSM', 'YELL', 'GRCA', 'ACAD'];
+
+for (let i = 1; i <= 4; i++) {
+  const select = d3.select('#fingerprint-' + i);
+
+  select.selectAll('option')
+    .data(state.rank)
+    .join('option')
+    .attr('value', d => d.code)
+    .text(d => d.park);
+
+  select.property('value', defaults[i - 1])
+    .on('change', fingerprintsChart);
+}
   // Save the chart as an SVG file
   d3.selectAll('[data-save]').on('click', event => {
     const id = event.currentTarget.dataset.save;
